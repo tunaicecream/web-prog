@@ -1,11 +1,52 @@
 
-/* Mäkelän Tilapuodin värit */
+/* Mäkelän Tilapuodin design-tokenit */
 
 :root {
+    /* Värit */
     --text: #3b1f2b;
     --background: #fbf4ee;
     --accent: #b23a48;
     --white: #ffffff;
+    --surface: #ffffff;
+    --border: #e4d4cc;
+    --input-border: #b9a5a0;
+    --highlight: #f0e4dc;
+    --hero-start: #fbf4ee;
+    --hero-end: #f0d9d2;
+    --error: #a00020;
+    --success: #246b36;
+
+    /* Fontit */
+    --font-family: Arial, Helvetica, sans-serif;
+    --font-size: 18px;
+    --line-height: 1.7;
+
+    /* Välistykset */
+    --space-xs: 5px;
+    --space-sm: 10px;
+    --space-md: 20px;
+    --space-lg: 30px;
+    --space-xl: 55px;
+    --space-section: 8%;
+}
+
+/* Tumma tila */
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --text: #f5e8e8;
+        --background: #211a1d;
+        --accent: #f07885;
+        --white: #f5eeee;
+        --surface: #352a30;
+        --border: #59464e;
+        --input-border: #806b73;
+        --highlight: #30242a;
+        --hero-start: #30242a;
+        --hero-end: #493039;
+        --error: #ff8999;
+        --success: #8bd69b;
+    }
 }
 
 /* Perusasetukset */
@@ -18,9 +59,9 @@ body {
     margin: 0;
     background-color: var(--background);
     color: var(--text);
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 18px;
-    line-height: 1.7;
+    font-family: var(--font-family);
+    font-size: var(--font-size);
+    line-height: var(--line-height);
 }
 
 h1, h2, h3 {
@@ -43,17 +84,17 @@ a {
 
 .site-header {
     background-color: var(--text);
-    color: var(--white);
-    padding: 20px 5%;
+    color: var(--background);
+    padding: var(--space-md) 5%;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: var(--space-md);
 }
 
 .logo {
-    color: var(--white);
+    color: var(--background);
     font-size: 1.5rem;
     font-weight: bold;
     text-decoration: none;
@@ -66,7 +107,7 @@ nav {
 }
 
 nav a {
-    color: var(--white);
+    color: var(--background);
     text-decoration: none;
     font-weight: bold;
     padding: 8px;
@@ -80,7 +121,7 @@ nav a:focus {
 /* Etusivun pääosio */
 
 .hero {
-    background: linear-gradient(120deg, #fbf4ee, #f0d9d2);
+    background: linear-gradient(120deg, var(--hero-start), var(--hero-end));
     padding: 100px 8%;
 }
 
@@ -104,7 +145,7 @@ nav a:focus {
 .button {
     display: inline-block;
     background-color: var(--accent);
-    color: var(--white);
+    color: #ffffff;
     text-decoration: none;
     padding: 14px 24px;
     border-radius: 6px;
@@ -115,30 +156,32 @@ nav a:focus {
 .button:hover,
 .button:focus {
     background-color: var(--text);
+    color: var(--background);
 }
 
 /* Sisältöosiot */
 
 .section {
-    padding: 55px 8%;
+    padding: var(--space-xl) var(--space-section);
     max-width: 1200px;
     margin: auto;
 }
 
 .highlight {
     max-width: none;
-    background-color: #f0e4dc;
+    background-color: var(--highlight);
 }
 
 .card-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
-    margin: 30px 0;
+    gap: var(--space-md);
+    margin: var(--space-lg) 0;
 }
 
 .info-card {
-    background-color: var(--white);
+    background-color: var(--surface);
+    color: var(--text);
     padding: 25px;
     border-radius: 8px;
     border-left: 5px solid var(--accent);
@@ -154,13 +197,13 @@ nav a:focus {
 
 .site-footer {
     background-color: var(--text);
-    color: var(--white);
+    color: var(--background);
     text-align: center;
     padding: 25px;
 }
 
 .site-footer p {
-    margin: 5px;
+    margin: var(--space-xs);
 }
 
 /* Mobiililaitteet */
@@ -173,7 +216,7 @@ nav a:focus {
 
     nav {
         flex-direction: column;
-        gap: 5px;
+        gap: var(--space-xs);
     }
 
     .hero {
@@ -197,7 +240,7 @@ nav a:focus {
 .opening-hours td {
     padding: 12px 15px;
     text-align: left;
-    border-bottom: 1px solid #e4d4cc;
+    border-bottom: 1px solid var(--border);
 }
 
 .opening-hours th {
@@ -206,7 +249,7 @@ nav a:focus {
 }
 
 .opening-hours tr:nth-child(even) {
-    background-color: #fbf4ee;
+    background-color: var(--highlight);
 }
 
 /* Yhteydenottolomake */
@@ -226,12 +269,12 @@ nav a:focus {
 .form-group textarea {
     width: 100%;
     padding: 13px;
-    border: 2px solid #b9a5a0;
+    border: 2px solid var(--input-border);
     border-radius: 5px;
-    background-color: white;
+    background-color: var(--surface);
     color: var(--text);
     font-family: inherit;
-    font-size: 18px;
+    font-size: inherit;
 }
 
 .form-group input:focus,
@@ -243,13 +286,13 @@ nav a:focus {
 
 .error-message {
     display: block;
-    color: #a00020;
+    color: var(--error);
     font-weight: bold;
     margin-top: 5px;
 }
 
 .form-error {
-    border-color: #a00020 !important;
+    border-color: var(--error) !important;
 }
 
 #form-status {
@@ -258,9 +301,88 @@ nav a:focus {
 }
 
 #form-status.success {
-    color: #246b36;
+    color: var(--success);
 }
 
 #form-status.failure {
-    color: #a00020;
+    color: var(--error);
+}
+
+/* E3: Tuotelistan hakutoiminto */
+
+.search-tools {
+    margin: 25px 0;
+    max-width: 600px;
+}
+
+.search-tools label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.search-tools input {
+    width: 100%;
+    padding: 13px;
+    border: 2px solid var(--input-border);
+    border-radius: 5px;
+    background-color: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: inherit;
+}
+
+.search-tools input:focus {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+#product-status {
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+/* E3: Popover-ohje */
+
+.popover-area {
+    margin-top: 25px;
+}
+
+.popover-panel {
+    max-width: 400px;
+    padding: 25px;
+    border: 2px solid var(--accent);
+    border-radius: 8px;
+    background-color: var(--surface);
+    color: var(--text);
+}
+
+.popover-panel::backdrop {
+    background-color: rgb(0 0 0 / 45%);
+}
+
+.popover-panel button {
+    cursor: pointer;
+}
+
+/* E3: Saavutettavat lomakkeen virheet */
+
+.form-group input[aria-invalid="true"],
+.form-group select[aria-invalid="true"],
+.form-group textarea[aria-invalid="true"] {
+    border-color: var(--error);
+    border-width: 3px;
+}
+
+.error-message:empty {
+    display: none;
+}
+
+#form-status {
+    padding: 10px 0;
+}
+
+#form-status:focus {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
 }
