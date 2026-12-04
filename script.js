@@ -113,6 +113,7 @@ if (searchInput && productList && productStatus) {
     let totalProducts = 0;
     let isLoading = false;
     let lastRequestedCursor = null;
+    let hasLoadedProducts = false;
 
     searchInput.value = readFromStorage("tilapuoti-product-search");
 
@@ -223,6 +224,10 @@ card.appendChild(placeholder);
     }
 
     function renderProducts() {
+        if (!hasLoadedProducts && products.length === 0) {
+        return;
+        }
+
         const searchTerm = searchInput.value
             .trim()
             .toLocaleLowerCase("fi");
@@ -313,6 +318,8 @@ products = products.concat(newProducts);
 
             nextCursor = data.next || null;
             lastRequestedCursor = nextCursor;
+
+            hasLoadedProducts = true;
 
             renderProducts();
 
