@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tunaicecream.github.io/web-prog/sitemap.xml
