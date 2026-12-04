@@ -7,6 +7,7 @@
     <meta name="description" content="Mäkelän Tilapuodin aukioloajat ja sijainti Ilmajoella.">
     <title>Aukioloajat ja sijainti – Mäkelän Tilapuoti</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
 
@@ -25,130 +26,80 @@
         <section class="hero">
             <div class="hero-content">
                 <p class="eyebrow">Tervetuloa käymään</p>
-                <h1>Aukioloajat ja sijainti</h1>
+                <h1 id="customer-name">Mäkelän Tilapuoti</h1>
                 <p>
-                    Löydät meidät Kurikantien varrelta,
-                    noin viiden kilometrin päästä
-                    Ilmajoen keskustasta.
+                    Löydät meidät Ilmajoelta Kurikantien varrelta.
+                    Olet lämpimästi tervetullut ostoksille!
                 </p>
             </div>
         </section>
 
         <section class="section">
-            <h2>Milloin olemme avoinna?</h2>
+            <h2>Tilapuodin tiedot</h2>
 
-
-    <p>
-        Olet lämpimästi tervetullut ostoksille!
-        Huomioithan, että aukioloaikamme vaihtelevat
-        vuodenajan mukaan.
-    </p>
-
-    <div class="info-card">
-        <h3>Tavalliset aukioloajat</h3>
-
-        <table class="opening-hours">
-            <tr>
-                <th>Maanantai</th>
-                <td>9.00 – 17.00</td>
-            </tr>
-            <tr>
-                <th>Tiistai</th>
-                <td>9.00 – 17.00</td>
-            </tr>
-            <tr>
-                <th>Keskiviikko</th>
-                <td>9.00 – 17.00</td>
-            </tr>
-            <tr>
-                <th>Torstai</th>
-                <td>9.00 – 17.00</td>
-            </tr>
-            <tr>
-                <th>Perjantai</th>
-                <td>9.00 – 17.00</td>
-            </tr>
-            <tr>
-                <th>Lauantai</th>
-                <td>Suljettu</td>
-            </tr>
-            <tr>
-                <th>Sunnuntai</th>
-                <td>Suljettu</td>
-            </tr>
-        </table>
-    </div>
-
-    <div class="info-card">
-        <h3>Kesän aukioloajat</h3>
-
-        <table class="opening-hours">
-            <tr>
-                <th>Maanantai–perjantai</th>
-                <td>Kesäaukioloajat tarkentuvat</td>
-            </tr>
-            <tr>
-                <th>Lauantai–sunnuntai</th>
-                <td>Kesäaukioloajat tarkentuvat</td>
-            </tr>
-        </table>
-    </div>
-
-    <p>
-        Varmistathan ajankohtaiset aukioloajat
-        ennen vierailuasi.
-    </p>
-
-</section>
-
-            <p>
-                Tilapuodin aukioloajat vaihtelevat
-                vuodenajan mukaan. Kesällä palvelemme
-                eri aukioloajoilla kuin muina vuodenaikoina.
+            <p id="customer-status" role="status" aria-live="polite">
+                Asiakastietoja ladataan...
             </p>
 
-            <div class="card-grid">
-                <article class="info-card">
-                    <h3>Tavalliset aukioloajat</h3>
-                    <p>
-                        Tarkista ajantasaiset aukioloajat
-                        ennen vierailuasi.
-                    </p>
-                </article>
+            <div class="info-card">
+                <p><strong>Yrityksen tyyppi:</strong>
+                    <span id="customer-type">–</span>
+                </p>
+                <p><strong>Yhteyshenkilö:</strong>
+                    <span id="customer-contact">–</span>
+                </p>
+                <p><strong>Paikkakunta:</strong>
+                    <span id="customer-town">–</span>
+                </p>
+                <p><strong>Osoite:</strong>
+                    <span id="customer-address">–</span>
+                </p>
+            </div>
+        </section>
 
-                <article class="info-card">
-                    <h3>Kesän aukioloajat</h3>
-                    <p>
-                        Kesäkaudella tilapuodin aukioloajat
-                        poikkeavat tavallisista ajoista.
-                    </p>
-                </article>
+        <section class="section">
+            <h2>Normaalit aukioloajat</h2>
+
+            <div class="info-card">
+                <table class="opening-hours">
+                    <tbody id="normal-hours">
+                        <tr>
+                            <td>Aukioloaikoja ladataan...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Kesän aukioloajat</h2>
+
+            <div class="info-card">
+                <table class="opening-hours">
+                    <tbody id="summer-hours">
+                        <tr>
+                            <td>Kesäaukioloaikoja ladataan...</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
 
             <p>
-                Jos olet tulossa kauempaa, voit varmistaa
-                aukiolon etukäteen ottamalla meihin yhteyttä.
+                Aukioloajat voivat vaihdella vuodenajan mukaan.
+                Tarkistathan ajankohtaiset tiedot ennen vierailuasi.
             </p>
-
-                <a href="contact.html" class="button">
-                Kysy aukioloajoista
-            </a>
+        </section>
 
         <section class="section highlight">
             <h2>Mistä meidät löytää?</h2>
 
-            <p>
-                Mäkelän Tilapuoti sijaitsee Kurikantien varrella
-                Ilmajoella, noin viiden kilometrin päässä
-                Ilmajoen keskustasta.
-            </p>
-
-            <p>
-                Etsi meidät tien varresta tilapuodin kyltin avulla.
+            <p id="location-description">
+                Mäkelän Tilapuoti sijaitsee Ilmajoella.
             </p>
 
             <a
-                href="https://www.google.com/maps/search/?api=1&query=Ilmajoki+Kurikantie"
+                id="maps-link"
+                href="https://www.google.com/maps/search/?api=1&query=Kurikantie+412%2C+60800+Ilmajoki"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="button">

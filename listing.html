@@ -47,76 +47,48 @@
                     autocomplete="off">
 
                 <p id="product-status" role="status" aria-live="polite">
-                    Näytetään kaikki 5 tuotetta.
+                    Tuotteita ladataan...
                 </p>
             </div>
 
-            <div class="card-grid" id="product-list">
-                <article class="info-card" data-product-card>
-                    <h3>Perunat</h3>
-                    <p>
-                        Oman tilan perunoita ruoanlaittoon
-                        ja monenlaisiin herkkuihin.
-                    </p>
-                </article>
+            <div id="product-error" class="failure" role="alert" hidden></div>
 
-                <article class="info-card" data-product-card>
-                    <h3>Vihannekset</h3>
-                    <p>
-                        Tuoreita vihanneksia sesongin
-                        ja sadon saatavuuden mukaan.
-                    </p>
-                </article>
-
-                <article class="info-card" data-product-card>
-                    <h3>Kananmunat</h3>
-                    <p>
-                        Kananmunia arjen ruoanlaittoon
-                        ja leivontaan.
-                    </p>
-                </article>
-
-                <article class="info-card" data-product-card>
-                    <h3>Marjat</h3>
-                    <p>
-                        Kesän ja muiden satokausien
-                        marjoja valikoiman mukaan.
-                    </p>
-                </article>
-
-                <article class="info-card" data-product-card>
-                    <h3>Naapuritilojen tuotteet</h3>
-                    <p>
-                        Valikoimassa on myös muutamia
-                        lähialueen muiden tilojen tuotteita.
-                    </p>
-                </article>
+            <div class="card-grid" id="product-list" aria-live="polite">
+                <!-- API:sta haettavat tuotteet lisätään tähän JavaScriptillä. -->
             </div>
 
-            <div class="popover-area">
+            <p id="product-empty" hidden>
+                Hakua vastaavia tuotteita ei löytynyt.
+            </p>
+
+            <button type="button" class="button" id="load-more" hidden>
+                Näytä lisää
+            </button>
+        </section>
+
+        <div class="popover-area">
+            <button
+                type="button"
+                class="button"
+                popovertarget="product-help">
+                Hakuohje
+            </button>
+
+            <div id="product-help" popover="auto" class="popover-panel">
+                <h3>Tuotteiden etsiminen</h3>
+                <p>
+                    Kirjoita hakukenttään tuotteen nimi tai
+                    osa nimestä. Tuotelista päivittyy automaattisesti.
+                </p>
                 <button
                     type="button"
                     class="button"
-                    popovertarget="product-help">
-                    Hakuohje
+                    popovertarget="product-help"
+                    popovertargetaction="hide">
+                    Sulje ohje
                 </button>
-
-                <div id="product-help" popover="auto" class="popover-panel">
-                    <h3>Tuotteiden etsiminen</h3>
-                    <p>
-                        Kirjoita hakukenttään tuotteen nimi tai
-                        osa nimestä. Tuotelista päivittyy automaattisesti.
-                    </p>
-                    <button
-                        type="button"
-                        class="button"
-                        popovertarget="product-help"
-                        popovertargetaction="hide">
-                        Sulje ohje
-                    </button>
-                </div>
             </div>
-        </section>
+        </div>
 
         <section class="section highlight">
             <h2>Mitä on juuri nyt sesongissa?</h2>

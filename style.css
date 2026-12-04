@@ -386,3 +386,42 @@ nav a:focus {
     outline: 3px solid var(--accent);
     outline-offset: 3px;
 }
+
+/* E4: API-tuotteiden kuvat */
+
+.product-image {
+    display: block;
+    width: 100%;
+    max-height: 200px;
+    object-fit: contain;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+}
+
+#load-more:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+#product-error {
+    margin: 1rem 0;
+}
+
+#product-empty {
+    margin: 1rem 0;
+}
+.product-image-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 150px;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 4rem;
+}
+#load-more[hidden] {
+    display: none !important;
+}
