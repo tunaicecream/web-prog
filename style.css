@@ -6,6 +6,8 @@
     --text: #3b1f2b;
     --background: #fbf4ee;
     --accent: #b23a48;
+    --button-background: var(--accent);
+    --button-text: #ffffff;
     --white: #ffffff;
     --surface: #ffffff;
     --border: #e4d4cc;
@@ -37,6 +39,8 @@
         --text: #f5e8e8;
         --background: #211a1d;
         --accent: #f07885;
+        --button-background: #b23a48;
+        --button-text: #ffffff;
         --white: #f5eeee;
         --surface: #352a30;
         --border: #59464e;
@@ -142,10 +146,14 @@ nav a:focus {
 
 /* Painikkeet */
 
+.button,
+button {
+    background-color: var(--button-background);
+    color: var(--button-text);
+}
+
 .button {
     display: inline-block;
-    background-color: var(--accent);
-    color: #ffffff;
     text-decoration: none;
     padding: 14px 24px;
     border-radius: 6px;
@@ -154,7 +162,9 @@ nav a:focus {
 }
 
 .button:hover,
-.button:focus {
+.button:focus,
+button:hover,
+button:focus {
     background-color: var(--text);
     color: var(--background);
 }
