@@ -34,6 +34,9 @@ Tekoälyn avulla:
 - Kohdistuksen siirtäminen ensimmäiseen virheelliseen kenttään.
 - Lomakkeen luonnoksen tallentaminen localStorageen.
 - Onnistumisviestin näyttäminen ilman sivun uudelleenlatausta.
+- API-virheen käsittely uutisosiossa niin, ettei se estä muun etusivun toimintaa.
+- Etusivun uutisten hakeminen API-rajapinnasta.
+- Uutisen merkitseminen luetuksi painikkeella.
 
 ## API-rajapinta
 
@@ -46,6 +49,8 @@ Projektissa käytetään Vector Sigman API-rajapintaa.
 - Tuotteiden sivutusta tuetaan cursor-parametrilla.
 - HTTP 429 -virhetilanteessa odotetaan Retry-After-otsakkeen mukaisesti ja yritetään uudelleen rajatusti.
 - API-virheistä näytetään käyttäjälle ymmärrettävä ilmoitus.
+- Etusivun uutiset haetaan /news-rajapinnasta.
+- Uutisosion rajapintavirhe käsitellään erikseen, jotta muu sivusto toimii normaalisti.
 
 ## Popover
 
