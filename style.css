@@ -55,6 +55,10 @@
 
 /* Perusasetukset */
 
+html {
+    scroll-padding-top: 120px;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -447,4 +451,29 @@ button:focus {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
+}
+/* WCAG 2.4.7: Näkyvä näppäimistökohdistus */
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* WCAG 2.4.1: Skip to content */
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 10px;
+    background-color: var(--accent);
+    color: var(--white);
+    padding: 12px 20px;
+    z-index: 9999;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+.skip-link:focus {
+    top: 10px;
 }
