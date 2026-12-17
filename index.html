@@ -19,40 +19,83 @@
     <link rel="stylesheet" href="style.css">
 
 <style>
-    .news-card {
-        background: var(--surface);
-        border-left: 5px solid var(--accent);
-        border-radius: 8px;
-        padding: 25px;
-        margin-bottom: 20px;
-        transition: opacity 0.2s ease;
-    }
+    
+.news-card {
+    background: #ffffff;
+    color: #252525;
+    border-left: 5px solid #245c35;
+    border-radius: 8px;
+    padding: 25px;
+    margin-bottom: 20px;
+    transition: background-color 0.2s ease;
+}
 
-    .news-card.is-read {
-        opacity: 0.45;
-    }
+/* Luettu uutinen – ei haalenneta tekstiä */
+.news-card.is-read {
+    opacity: 1;
+    background: #f1f4f1;
+}
 
-    .news-date {
-        font-size: 0.9rem;
-        font-weight: bold;
-        color: var(--accent);
-    }
+/* Uutisen päivämäärä */
+.news-date {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #245c35;
+}
 
-    .news-card h3 {
-        margin-bottom: 10px;
-    }
+/* Uutisen otsikko */
+.news-card h3 {
+    margin-bottom: 10px;
+    color: #252525;
+}
 
-    .news-card button {
-        cursor: pointer;
-        border: none;
-        border-radius: 5px;
-        padding: 10px 16px;
-        margin-top: 10px;
-    }
+/* Uutisen painike */
+.news-card button {
+    cursor: pointer;
+    border: 2px solid #245c35;
+    border-radius: 5px;
+    padding: 10px 16px;
+    margin-top: 10px;
+    background-color: #245c35;
+    color: #ffffff;
+    font-weight: bold;
+}
 
-    .news-status {
-        font-weight: bold;
-    }
+/* Painikkeen hover */
+.news-card button:hover:not(:disabled) {
+    background-color: #194426;
+    border-color: #194426;
+    color: #ffffff;
+}
+
+/* Näppäimistökohdistus */
+.news-card button:focus-visible {
+    outline: 3px solid #111111;
+    outline-offset: 3px;
+}
+
+/* Luettu-painike */
+.news-card button:disabled {
+    background-color: #e5e5e5;
+    color: #333333;
+    border-color: #555555;
+    cursor: default;
+}
+
+/* Uutisten lataustila */
+.news-status {
+    font-weight: bold;
+    color: #252525;
+}
+
+
+/* Uutisten tilatekstin kontrastikorjaus */
+#news-status {
+    color: #ffffff;
+    background-color: #30242a;
+    font-weight: bold;
+}
+
 </style>
 
 </head>
